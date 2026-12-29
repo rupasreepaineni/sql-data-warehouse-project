@@ -204,7 +204,12 @@ BEGIN
 		)
 		SELECT 
 		REPLACE(CID,'-','') as cid,
-		CNTRY
+		CASE  
+		WHEN TRIM(UPPER(CNTRY)) ='DE' THEN 'Germany'
+		WHEN TRIM(UPPER(CNTRY)) IN ('USA','US') THEN 'United States'
+		WHEN TRIM(UPPER(CNTRY)) = '' OR CNTRY IS NULL THEN 'N/A'
+		ELSE CNTRY
+		END CNTRY 
 		FROM
 		(
 		SELECT *,
